@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheTravel Recommendation Website</title>
+    <link rel="stylesheet" href="travel_recommendation.css">
+    <script src="travel_recommendation.js" defer></script>
+</head>
+<body>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="main.html">Home</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <form id="searchForm" class="search-container">
+            <label for="searchInput" class="sr-only">Search Recommendations:</label>
+            <input 
+                type="text" 
+                id="searchInput" 
+                name="query" 
+                placeholder="Enter your dream destination..."
+                required
+            >
+            
+            <div class="button-group">
+                <button type="submit" id="searchBtn">Search</button>
+                <button type="reset" id="resetBtn">Clear</button>
+            </div>
+        </form>
+    </nav>
+
+    <main>
+        <div class="about-container" id ="searchResults">
+            <div class="about-section">
+                <h1>Explore Your<br>Dream<br>Destination</h1>
+            </div>
+            <div class="about-section">
+                <h2>Welcome</h2>
+                <p>The Travel Recommendation Website is a modern, responsive single-page web application designed to help wanderlust travelers discover their next dream destination. Built using clean, semantic HTML5 and styled with a sleek, contemporary CSS3 layout, this platform hosts an intuitive interface that users can seamlessly browse and search for curated travel recommendations. Type in your dream destination and hit search to begin.</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,415 @@
+:root {
+    --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    --color-bg-dark: rgba(0, 0, 0, 0.85);
+    --color-bg-light: rgba(255, 255, 255, 0.92);
+    --color-text-main: #1e293b;
+    --color-text-muted: #64748b;
+    --color-accent-raw: 14, 165, 233;
+    --border-sharp: 2px solid #1e293b;
+    --shadow-offset: 6px 6px 0px #1e293b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url('rio4k.avif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-primary);
+    color: var(--color-text-main);
+    overflow-x: hidden;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-bg-dark);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px 40px;
+    margin: 30px 40px 10px 40px;
+    border: var(--border-sharp);
+    box-shadow: var(--shadow-offset);
+    position: relative;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f8fafc;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: rgb(var(--color-accent-raw));
+    transition: width 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-links a:hover {
+    color: rgb(var(--color-accent-raw));
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: var(--border-sharp);
+    background: #ffffff;
+    padding: 2px;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+#searchInput {
+    width: 260px;
+    padding: 10px 20px;
+    border: none;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    color: var(--color-text-main);
+    outline: none;
+}
+
+#searchInput::placeholder {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.button-group {
+    display: flex;
+    gap: 2px;
+    background-color: #1e293b;
+}
+
+.button-group button {
+    padding: 10px 24px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+#searchBtn {
+    background-color: rgb(var(--color-accent-raw));
+    color: #0f172a;
+}
+
+#searchBtn:hover {
+    background-color: rgba(var(--color-accent-raw), 0.85);
+}
+
+#resetBtn {
+    background-color: #ffffff;
+    color: #1e293b;
+    border-top-right-radius: 26px;
+    border-bottom-right-radius: 26px;
+    padding-right: 25px;
+}
+
+#resetBtn:hover {
+    background-color: #f1f5f9;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    width: 100%;
+    min-height: calc(100vh - 140px);
+}
+
+.about-container {
+    background: var(--color-bg-light);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--border-sharp);
+    box-shadow: var(--shadow-offset);
+    max-width: 1500px;
+    width: 100%;
+    padding: 60px 50px;
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr;
+    gap: 60px;
+    align-items: start;
+    position: relative;
+}
+
+.about-container::before {
+    content: "// DIRECTORY";
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.15em;
+}
+
+.about-section h1, 
+.about-section h2 {
+    font-family: var(--font-primary);
+    color: #0f172a;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 25px;
+    border-bottom: var(--border-sharp);
+    padding-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.about-section p {
+    color: #334155;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.team-roster {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.team-member {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e293b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.6);
+    border-left: 3px solid rgb(var(--color-accent-raw));
+    transition: all 0.2s ease;
+}
+
+.team-member:hover {
+    background: #1e293b;
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+@media (max-width: 900px) {
+    nav {
+        flex-direction: column;
+        gap: 25px;
+        margin: 15px;
+        padding: 25px 20px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .search-container {
+        width: 100%;
+    }
+
+    #searchInput {
+        width: 100%;
+    }
+
+    .button-group {
+        width: 100%;
+    }
+
+    .button-group button {
+        flex: 1;
+    }
+    
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 40px 25px;
+        margin: 20px;
+    }
+    
+    .about-section h1, 
+    .about-section h2 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+}
+
+.contact-container {
+    background: var(--color-bg-light);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--border-sharp);
+    box-shadow: var(--shadow-offset);
+    max-width: 600px;
+    width: 100%;
+    padding: 50px 40px;
+    position: relative;
+}
+
+.contact-container::before {
+    content: "// INQUIRY";
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.15em;
+}
+
+.contact-container h1 {
+    font-family: var(--font-primary);
+    color: #0f172a;
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 30px;
+    border-bottom: var(--border-sharp);
+    padding-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: #475569;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: var(--border-sharp);
+    background: #ffffff;
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    background-color: #f8fafc;
+    box-shadow: 4px 4px 0px rgb(var(--color-accent-raw));
+}
+
+.submit-btn {
+    align-self: flex-start;
+    padding: 12px 32px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    border: var(--border-sharp);
+    background-color: #1e293b;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px rgb(var(--color-accent-raw));
+    transition: all 0.15s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background-color: rgb(var(--color-accent-raw));
+    color: #0f172a;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #1e293b;
+}
+
+.submit-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #1e293b;
+}
+
+@media (max-width: 600px) {
+    .contact-container {
+        padding: 40px 20px;
+        margin: 20px;
+    }
+    
+    .contact-container h1 {
+        font-size: 2rem;
+    }
+    
+    .submit-btn {
+        width: 100%;
+        align-self: stretch;
+    }
+}
+
+.recommendation-card img {
+    width: 100%;
+    max-width: 280px; 
+    height: 180px; 
+    object-fit: cover;
+    margin: 20px auto 0 auto; 
+    border: var(--border-sharp); 
+}
